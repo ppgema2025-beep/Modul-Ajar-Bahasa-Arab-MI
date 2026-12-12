@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Profil guru PAI SD/MI dan identitas sekolah untuk kop surat, lembar pengesahan, dan lampiran.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 180 },
+        "nip": { "type": "string", "maxLength": 40 },
+        "jabatan": { "type": "string", "maxLength": 120 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "npsn": { "type": "string", "maxLength": 30 },
+        "schoolAddress": { "type": "string", "maxLength": 240 },
+        "city": { "type": "string", "maxLength": 100 },
+        "principalName": { "type": "string", "maxLength": 120 },
+        "principalNip": { "type": "string", "maxLength": 40 },
+        "academicYear": { "type": "string", "maxLength": 30 },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["teacher", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "nip",
+        "jabatan",
+        "schoolName",
+        "city",
+        "principalName",
+        "principalNip",
+        "academicYear",
+        "semester",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SignatureAssets": {
+      "title": "SignatureAssets",
+      "description": "Aset TTD Kepala Sekolah, Stempel Sekolah, TTD Guru Mapel beserta posisi dan ukuran.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "autoRemoveBg": { "type": "boolean" },
+        "kepsekDataUrl": { "type": "string", "maxLength": 160000 },
+        "kepsekTint": { "type": "string", "enum": ["original", "black", "blue"] },
+        "stempelDataUrl": { "type": "string", "maxLength": 160000 },
+        "stempelTint": { "type": "string", "enum": ["original", "purple", "blue"] },
+        "stempelThreshold": { "type": "number" },
+        "guruDataUrl": { "type": "string", "maxLength": 160000 },
+        "guruTint": { "type": "string", "enum": ["original", "black", "blue"] },
+        "kepsekPos": { "type": "object" },
+        "stempelPos": { "type": "object" },
+        "guruPos": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "autoRemoveBg",
+        "kepsekDataUrl",
+        "kepsekTint",
+        "stempelDataUrl",
+        "stempelTint",
+        "stempelThreshold",
+        "guruDataUrl",
+        "guruTint",
+        "kepsekPos",
+        "stempelPos",
+        "guruPos",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeachingModule": {
+      "title": "TeachingModule",
+      "description": "Paket lengkap Modul Ajar, LKPD, dan 10 Lampiran PAI SD/MI Kurikulum Merdeka.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "fase": { "type": "string", "enum": ["Fase A", "Fase B", "Fase C"] },
+        "kelas": { "type": "string", "maxLength": 30 },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "academicYear": { "type": "string", "maxLength": 30 },
+        "topic": { "type": "string", "maxLength": 200 },
+        "learningModel": { "type": "string", "maxLength": 100 },
+        "duration": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["draft", "final"] },
+        "modulData": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "authorName",
+        "schoolName",
+        "subject",
+        "fase",
+        "kelas",
+        "semester",
+        "academicYear",
+        "topic",
+        "learningModel",
+        "duration",
+        "status",
+        "modulData",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRegistry": {
+      "title": "AdminRegistry",
+      "description": "Daftar admin terverifikasi untuk pengelolaan perpustakaan modul terpusat.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Data profil guru dan identitas sekolah milik pengguna terautentikasi."
+    },
+    "/users/{userId}/signatureAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/SignatureAssets" },
+      "description": "Aset tanda tangan kepala sekolah, stempel sekolah, dan tanda tangan guru."
+    },
+    "/modules/{moduleId}": {
+      "schema": { "$ref": "#/entities/TeachingModule" },
+      "description": "Arsip terpusat Modul Ajar, LKPD, dan 10 Lampiran Kurikulum Merdeka."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRegistry" },
+      "description": "Registrasi admin sistem."
+    }
+  }
+}

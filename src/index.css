@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-cinzel: 'Cinzel', Georgia, serif;
+    --font-serif: 'Noto Serif', 'Times New Roman', Georgia, serif;
+    --font-arab: 'Amiri', 'Traditional Arabic', serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-variant-numeric: lining-nums tabular-nums;
+    background-color: #f4f7f5;
+    color: #1e293b;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.font-cinzel {
+  font-family: var(--font-cinzel);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.font-arab {
+  font-family: var(--font-arab);
+  direction: rtl;
+  line-height: 2.1;
+}
+
+.font-arab-inline {
+  font-family: var(--font-arab);
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-size: 1.2em;
+  line-height: 1.65;
+}
+
+.font-mono-tabular {
+  font-family: inherit;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.checkerboard-subtle {
+  background-color: #f8faf9;
+  background-image:
+    linear-gradient(45deg, #eef2f0 25%, transparent 25%),
+    linear-gradient(-45deg, #eef2f0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #eef2f0 75%),
+    linear-gradient(-45deg, transparent 75%, #eef2f0 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm 14mm 15mm 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
